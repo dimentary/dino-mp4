@@ -24,7 +24,7 @@ python3 extract.py Demo/Photos.mp4 --task all --out out/six
 
 Keep `Demo/Photos.mp4`, `Demo/Input.json` and `Demo/Photos.json` together. The first index tells the runner where to insert your pixels in a temporary copy. The second locates the outputs. Images are center-cropped to 2:1 and resized to 224 × 112. The same instructions work for different source sizes. The original files stay unchanged.
 
-## Optional hardware decoding (VA-API / Intel Quick Sync)
+## Optional hardware decoding (VA-API / Intel Quick Sync / NVDEC)
 
 The bundled program favors compact spatial-direct/B-skip prediction. Some hardware
 decoders accept the stream but return different bytes. For a compatible photo
@@ -71,6 +71,21 @@ synthetic input's feature array matched. The final model took 15.0 s with
 Quick Sync vs 13.1 s CPU in one run; the feature-only model took 3.08 s vs
 2.43 s. Generic D3D11VA and DXVA2 completed without decode errors but returned
 300,241 incorrect feature bytes out of 301,056, so they are not supported.
+
+On NVIDIA, select the CUDA device for NVDEC (an FFmpeg build with CUDA hardware
+acceleration is required):
+
+~~~sh
+python3 extract.py out/explicit/Photos.mp4 --task all --nvdec-device 0
+python3 run.py --model out/explicit --out out/nvdec-photo --nvdec-device 0 photo.jpg
+~~~
+
+Verified on an RTX 5090 under Ubuntu with FFmpeg 8.0.1: CUDA hardware surfaces
+were negotiated and all 1,053,696 output bytes matched CPU for the optimized
+all-head photo model. On the same inputs, feature-only took 1.07 s NVDEC vs
+1.07 s CPU, and all heads 2.98 s vs 2.77 s. Explicit `h264_cuvid` also matched
+all output bytes. Hardware mode is therefore an optional compatibility/CPU
+load tradeoff rather than a guaranteed speedup.
 
 Other hardware, drivers and the tracker/temporal video compiler remain
 unverified. Compare hashes against software decoding when trying a new device.
