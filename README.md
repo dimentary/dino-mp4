@@ -24,7 +24,7 @@ python3 extract.py Demo/Photos.mp4 --task all --out out/six
 
 Keep `Demo/Photos.mp4`, `Demo/Input.json` and `Demo/Photos.json` together. The first index tells the runner where to insert your pixels in a temporary copy. The second locates the outputs. Images are center-cropped to 2:1 and resized to 224 × 112. The same instructions work for different source sizes. The original files stay unchanged.
 
-## Optional hardware decoding (Linux VA-API)
+## Optional hardware decoding (VA-API / Intel Quick Sync)
 
 The bundled program favors compact spatial-direct/B-skip prediction. Some hardware
 decoders accept the stream but return different bytes. For a compatible photo
@@ -54,9 +54,26 @@ compact bitstream did not: its first differing decoded picture was frame 4.
 In one local test, decoding the complete explicit photo program took 17.7 s
 on this hardware. The earlier all-explicit variant took 6.5 s on the same host
 with two software decoder threads, so this is a compatibility option, not
-necessarily a speedup. Other hardware, drivers and
-the tracker/temporal video compiler remain unverified. Compare hashes against
-software decoding when trying a new device.
+necessarily a speedup.
+
+On Windows, use the explicit Intel Quick Sync H.264 decoder rather than generic
+D3D11VA/DXVA2 (requires an FFmpeg build with `h264_qsv` and Intel oneVPL support):
+
+~~~sh
+python extract.py out/explicit/Photos.mp4 --task all --qsv
+python run.py --model out/explicit --out out/qsv-photo --qsv photo.jpg
+~~~
+
+Verified on Intel Iris Xe (PCI 8086:46a6, Windows driver 32.0.101.7026,
+FFmpeg 9.1/oneVPL 2.15): all 1,053,696 output bytes matched CPU exactly on
+both the final full model and the earlier fully explicit variant, and a new
+synthetic input's feature array matched. The final model took 15.0 s with
+Quick Sync vs 13.1 s CPU in one run; the feature-only model took 3.08 s vs
+2.43 s. Generic D3D11VA and DXVA2 completed without decode errors but returned
+300,241 incorrect feature bytes out of 301,056, so they are not supported.
+
+Other hardware, drivers and the tracker/temporal video compiler remain
+unverified. Compare hashes against software decoding when trying a new device.
 
 If you need only features or one task, compile only the required heads. This
 reduces the number of decoded pictures, rather than just omitting output files:

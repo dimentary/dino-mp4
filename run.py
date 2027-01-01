@@ -103,7 +103,7 @@ class Program:
             dst.write(coded)
             dst.write(self.code)
 
-    def predict(self, rows, task="all", threads=8, export=None, vaapi_device=None):
+    def predict(self, rows, task="all", threads=8, export=None, vaapi_device=None, qsv=False):
         """One pass. Return a dictionary of lists of bytes. Rows are RGB24, centered in advance."""
         keys = (
             [v for v in tasks.values() if v in self.available] if task == "all" else [tasks[task]]
@@ -117,7 +117,7 @@ class Program:
                 ("features" if key == "z" else key): arrays[: len(rows)]
                 for key, w, h, arrays in extract(
                     movie, keys, threads=threads, known_input=True,
-                    model=self.folder, vaapi_device=vaapi_device
+                    model=self.folder, vaapi_device=vaapi_device, qsv=qsv
                 )
             }
 
@@ -179,7 +179,9 @@ def main():
         "--model", type=Path, default=base, help="Compiled program folder, default Demo"
     )
     cli.add_argument("--threads", type=int, default=8)
-    cli.add_argument("--vaapi-device", type=Path, help="VA-API render device for a --hardware-safe photo model")
+    hardware = cli.add_mutually_exclusive_group()
+    hardware.add_argument("--qsv", action="store_true", help="Intel Quick Sync H.264 decoder for a --hardware-safe photo model")
+    hardware.add_argument("--vaapi-device", type=Path, help="VA-API render device for a --hardware-safe photo model")
     cli.add_argument(
         "--export",
         action="store_true",
@@ -216,7 +218,7 @@ def main():
         q = prog.predict(
             rows, a.task, a.threads,
             a.out / f"batch-{batch:03}.mp4" if a.export else None,
-            a.vaapi_device
+            a.vaapi_device, a.qsv
         )
         for key, items in q.items():
             outputs.setdefault(key, []).extend(items)

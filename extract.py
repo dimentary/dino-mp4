@@ -49,13 +49,13 @@ def inspect_file(path):
     return wh == (448, 224), int(s["nb_frames"])
 
 
-def collect(path, select, tracks, threads, vaapi_device=None):
+def collect(path, select, tracks, threads, vaapi_device=None, qsv=False):
     """Decode only up to the last requested tensor. Keep the coded pixel values."""
     vf = "select=" + "+".join(f"eq(n\\,{j})" for j in select)
-    if vaapi_device:
+    if vaapi_device or qsv:
         if tracks:
-            raise ValueError("VA-API is only verified for hardware-safe photo programs.")
-        # Keep selected surfaces on the VCN decoder until readout; NV12 ->
+            raise ValueError("Hardware decoding is only verified for hardware-safe photo programs.")
+        # Keep selected surfaces on the decoder until readout; NV12 ->
         # planar full-range YUV must preserve the actual tensor bytes.
         vf += ",hwdownload,format=nv12,setrange=full,format=yuvj420p"
     if tracks:
@@ -70,6 +70,8 @@ def collect(path, select, tracks, threads, vaapi_device=None):
         str(threads),
         *(["-hwaccel", "vaapi", "-hwaccel_device", str(vaapi_device),
            "-hwaccel_output_format", "vaapi"] if vaapi_device else []),
+        *(["-hwaccel", "qsv", "-hwaccel_output_format", "qsv",
+           "-c:v", "h264_qsv"] if qsv else []),
         "-apply_cropping",
         "1" if tracks else "0",
         "-i",
@@ -138,7 +140,7 @@ def tracking(path, n, keys, threads):
         yield "track", 448, 224, [bytes(data[i]) for i in masks]
 
 
-def extract(path, keys=None, *, threads=8, known_input=False, model=None, vaapi_device=None):
+def extract(path, keys=None, *, threads=8, known_input=False, model=None, vaapi_device=None, qsv=False):
     """Yield (task, width, height, rows), a list of bytes objects for each task."""
     path = Path(path)
     if model is None:
@@ -148,10 +150,12 @@ def extract(path, keys=None, *, threads=8, known_input=False, model=None, vaapi_
             else base / "Results"
         )
     tracks, n = (False, None) if known_input else inspect_file(path)
-    if vaapi_device:
+    if vaapi_device and qsv:
+        raise ValueError("Choose only one hardware decoder.")
+    if vaapi_device or qsv:
         index = Path(model) / "Input.json"
         if tracks or not index.exists() or not json.loads(index.read_text()).get("hardware_safe"):
-            raise ValueError("VA-API needs a photo program compiled with --hardware-safe; stock streams can silently produce wrong tensors.")
+            raise ValueError("Hardware decoding needs a photo program compiled with --hardware-safe; stock streams can silently produce wrong tensors.")
     if tracks:
         yield from tracking(path, n, keys, threads)
         return
@@ -181,7 +185,7 @@ def extract(path, keys=None, *, threads=8, known_input=False, model=None, vaapi_
     if set(keys) - picks.keys():
         raise ValueError("Available outputs are " + ", ".join(picks))
     select = sorted({j for k in keys for j in picks[k]})
-    data = collect(path, select, False, threads, vaapi_device)
+    data = collect(path, select, False, threads, vaapi_device, qsv)
     for key in keys:
         locations = meta[key]["locations"]
         values = [
@@ -191,11 +195,11 @@ def extract(path, keys=None, *, threads=8, known_input=False, model=None, vaapi_
         yield key, w, w // 2, values[:frames]
 
 
-def save_outputs(path, folder, tasks=None, model=None, threads=8, vaapi_device=None):
+def save_outputs(path, folder, tasks=None, model=None, threads=8, vaapi_device=None, qsv=False):
     result = {}
     if folder:
         folder.mkdir(parents=True, exist_ok=False)
-    for key, w, h, rows in extract(path, tasks, model=model, threads=threads, vaapi_device=vaapi_device):
+    for key, w, h, rows in extract(path, tasks, model=model, threads=threads, vaapi_device=vaapi_device, qsv=qsv):
         result[key] = hashlib.sha256(b"".join(rows)).hexdigest()
         print(key, len(rows), w, h, result[key], flush=True)
         if not folder:
@@ -236,9 +240,11 @@ if __name__ == "__main__":
         "--model", type=Path, help="Output folder from Compiler/build.py for a custom MP4"
     )
     cli.add_argument("--threads", type=int, default=8)
-    cli.add_argument("--vaapi-device", type=Path, help="VA-API render device for hardware-safe photo programs (e.g. /dev/dri/renderD128)")
+    hardware = cli.add_mutually_exclusive_group()
+    hardware.add_argument("--qsv", action="store_true", help="Intel Quick Sync H.264 decoder for hardware-safe photo programs")
+    hardware.add_argument("--vaapi-device", type=Path, help="VA-API render device for hardware-safe photo programs (e.g. /dev/dri/renderD128)")
     ns = cli.parse_args()
     tasks = {"features": ["z"], None: None}.get(ns.task, [ns.task])
     start = time.monotonic()
-    save_outputs(ns.movie, ns.out, tasks, ns.model, ns.threads, ns.vaapi_device)
+    save_outputs(ns.movie, ns.out, tasks, ns.model, ns.threads, ns.vaapi_device, ns.qsv)
     print("Seconds", round(time.monotonic() - start, 3))
