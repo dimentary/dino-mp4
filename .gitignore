@@ -3,6 +3,9 @@ __pycache__/
 .venv/
 .ruff_cache/
 .DS_Store
-/Demo/
+/Demo/*
 /out/
 *.mp4
+!/Demo/Photos.mp4
+!/Demo/Input.json
+!/Demo/Photos.json

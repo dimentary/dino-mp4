@@ -1,11 +1,11 @@
 # Building the model
 
-Run commands from the repository root. Pick a new destination for each command. Python and NumPy compile a network into a self-contained H.264 track. The examples use stock FFmpeg for decoding. The raw computation files can flash rapidly. Inspect the saved tensors, static previews or selected output pictures.
+For immediate inference use the [precompiled model](../README.md#run-inference-on-a-photo). Rebuilding is optional. Run commands from the repository root. Pick a new destination for each command. Python and NumPy compile a network into a self-contained H.264 track. The examples use stock FFmpeg for decoding. The raw computation files can flash rapidly. Inspect the saved tensors, static previews or selected output pictures.
 
 ~~~sh
-python Compiler/build.py --out Demo
-python extract.py Demo/Photos.mp4 --task all --out out/decoded
-python run.py --out out/custom --task scene --png --export photo.jpg
+python Compiler/build.py --out out/rebuilt
+python extract.py out/rebuilt/Photos.mp4 --task all --out out/decoded
+python run.py --model out/rebuilt --out out/custom --task scene --png --export photo.jpg
 ~~~
 
 The full build verifies its SHA-256 digest against [the recorded program](../Results/verify-photo.json). The complete photo program has 13,020 coded pictures including its input. The runner uses `Photos.mp4` and the two sidecar indexes `Input.json` and `Photos.json`. After compilation, `run.py` and `extract.py` need only Python’s standard library, `ffmpeg` and `ffprobe`.

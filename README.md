@@ -4,33 +4,49 @@ I built a tiny vision model out of H.264 video instructions. Stock FFmpeg runs t
 
 The same frozen backbone powers segmentation, relative depth and object tracking. For the wolf, I supplied one outline on the first frame. The decoder learned 32 classifier weights, kept them in reference pictures and tracked the wolf for another 159 frames.
 
-![The first annotated frame, a tracked wolf and four sets of weights read from the decoder](docs/weights.png)
+## Run inference on a photo
 
-## Try it locally
-
-Use Python 3.10 or newer and install FFmpeg with `ffprobe` on your path. I tested the programs on macOS with FFmpeg 8.0 and NumPy. The examples and integer weights are in this repository.
+The [precompiled model](Demo/) is included. You need Python 3.10+ and FFmpeg on your PATH. The photo runner uses only the Python standard library. I tested it with FFmpeg 8.0.
 
 ~~~sh
 git clone https://github.com/dimentary/dino-mp4.git
 cd dino-mp4
+python3 run.py --out out/maps --png /path/to/photo.jpg
+~~~
+
+Replace `/path/to/photo.jpg` with your image and use a fresh output directory for each run. Open `out/maps/outdoor-0001.png` for outdoor depth. Brighter pixels are closer. The scene PNG contains class IDs 0–7 and looks almost black without a palette. The raw features and all five predictions are also saved as `.npy` arrays.
+
+**Avoid playing the raw MP4. Its intermediate pictures flash rapidly.** To try the six photos already packed into the model, run this command with `ffprobe` also on your PATH.
+
+~~~sh
+python3 extract.py Demo/Photos.mp4 --task all --out out/six
+~~~
+
+Keep `Demo/Photos.mp4`, `Demo/Input.json` and `Demo/Photos.json` together. The first index tells the runner where to insert your pixels in a temporary copy. The second locates the outputs. Images are center-cropped to 2:1 and resized to 224 × 112. The same instructions work for different source sizes. The original files stay unchanged.
+
+## Reproduce the examples
+
+![The first annotated frame, a tracked wolf and four sets of weights read from the decoder](docs/weights.png)
+
+The example scripts use NumPy to load the bundled data, check results and draw previews. Tracking and temporally filtered depth use separate programs. Start in the repository root.
+
+~~~sh
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install numpy
 python examples.py wolf --out out/wolf
 ~~~
 
-**Open `out/wolf/preview.png`. Avoid playing the raw computation MP4. Its intermediate pictures flash rapidly.** The launch video is an edited visualization of the decoded results.
-
-The short example uses the first 12 frames. Look in `out/wolf/maps` for the four weight vectors and 11 binary masks. The script checks both against the recorded run. To reproduce the whole wolf shot, the six photos, the outdoor labels and the hummingbird, run the following with fresh output folders.
+Open `out/wolf/preview.png`. The short example uses the first 12 frames. Look in `out/wolf/maps` for four weight vectors and 11 binary masks. The script checks both against the recorded run.
 
 ~~~sh
 python examples.py wolf --full --out out/full-wolf
-python examples.py photos --out out/photos
-python examples.py scenes --model out/photos/model --out out/scenes
-python examples.py bird --full --model out/photos/model --out out/bird
+python examples.py photos --model Demo --out out/photos
+python examples.py scenes --model Demo --out out/scenes
+python examples.py bird --full --model Demo --out out/bird
 ~~~
 
-Each command produces a `preview.png`. The full wolf sequence uses 259,441 coded pictures for 160 input frames. The raw files are programs for a software decoder. Transcoding changes the computation.
+Each command produces a `preview.png`. The full wolf sequence uses 259,441 coded pictures for 160 input frames. The launch film is an edited visualization of those results. Transcoding the computation MP4 changes the program.
 
 ## How can a video decoder train anything?
 
@@ -54,16 +70,17 @@ A 2 × 2 region of 4:2:0 video holds four luma samples and two chroma samples. I
 
 The tracker uses a different layout with four frames in parallel. It also reads a higher-resolution image to refine the edge of the mask.
 
-## Use your own images or clips
+## More ways to run the model
 
 ~~~sh
-python Compiler/build.py --out Demo
-python run.py --out out/maps --png --export photo.jpg
-python run.py --out out/features --task features --frames 24 clip.mp4
-python track.py clip.mp4 mask.png --frames 12 --out out/track
+python3 run.py --out out/labels --task scene --png --export photo.jpg
+python3 run.py --out out/features --task features --frames 24 clip.mp4
+python3 track.py clip.mp4 mask.png --frames 12 --out out/track
 ~~~
 
-Use a white foreground on a black background aligned to the first frame. The tracker takes groups of four consecutive frames. Inputs are center-cropped to 2:1. Source conversion, packing, extracting outputs and drawing the previews happen outside the decoder. The network, classifier updates and temporal depth filter run inside it.
+The optional `--export` flag saves a raw computation MP4. For `track.py`, install NumPy and use a white foreground on a black background aligned to the first frame. The tracker takes groups of four consecutive frames. Inputs are center-cropped to 2:1. Source conversion, packing, extracting outputs and drawing the previews happen outside the decoder. The network, classifier updates and temporal depth filter run inside it.
+
+To rebuild the bundled program from the integer weights, run `python3 Compiler/build.py --out out/rebuilt` with NumPy installed. The compiler verifies the MP4 against the published hash.
 
 [Compiler and output formats](Compiler/README.md) · [How the H.264 instructions work](docs/codec.md)
 

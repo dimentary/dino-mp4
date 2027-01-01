@@ -32,7 +32,7 @@ Tracking merges annotated instances into one foreground, excludes the labeled fi
 
 ## Timing
 
-Run `python benchmark.py --model Demo` after the [default build](../Compiler/README.md). The test rotates the same six photos through all six sample positions. Each mode has one warmup and six timed batches. I verified the output hashes outside the timed region.
+Run `python benchmark.py --model Demo` with NumPy and the [bundled program](../Demo/). The test rotates the same six photos through all six sample positions. Each mode has one warmup and six timed batches. I verified the output hashes outside the timed region.
 
 | Output requested | Images/s on Apple M4 Pro |
 | --- | ---: |
