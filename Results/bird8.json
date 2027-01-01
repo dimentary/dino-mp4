@@ -1,0 +1,52 @@
+{
+  "raw": {
+    "digest": "1882c9ba88214423cbef2b0c2e9129bfba0173892f36a126f77755ffae842a92",
+    "pixels": 3311616,
+    "shown": {
+      "frame_delta": 1.469250202178955,
+      "steady_delta": 0.9964430928230286,
+      "motion_delta": 15.622650146484375,
+      "acceleration": 2.3447446823120117,
+      "region_acceleration": 3.7665655612945557,
+      "brightness_delta": 0.5726093649864197,
+      "edge_contrast": 1.8714990615844727
+    }
+  },
+  "steady": {
+    "digest": "2e5ceacc07eb0f6368e9b5985580f0a4cc07fde077ac4c9a27b146985cb3c6fd",
+    "pixels": 3311616,
+    "shown": {
+      "frame_delta": 0.7448412775993347,
+      "steady_delta": 0.4261448383331299,
+      "motion_delta": 10.403636932373047,
+      "acceleration": 0.7610769867897034,
+      "region_acceleration": 1.3133867979049683,
+      "brightness_delta": 0.34010475873947144,
+      "edge_contrast": 1.83724844455719
+    }
+  },
+  "previous_preview": {
+    "frame_delta": 1.1951569318771362,
+    "steady_delta": 0.8999583721160889,
+    "motion_delta": 10.928760528564453,
+    "acceleration": 1.373792290687561,
+    "region_acceleration": 2.707044839859009,
+    "brightness_delta": 0.669175386428833,
+    "edge_contrast": 2.0337533950805664
+  },
+  "older": {
+    "frame_delta": 2.1115880012512207,
+    "steady_delta": 1.7637370824813843,
+    "motion_delta": 13.195507049560547,
+    "acceleration": 3.340273141860962,
+    "region_acceleration": 6.199282646179199,
+    "brightness_delta": 1.015067219734192,
+    "edge_contrast": 2.1619880199432373
+  },
+  "frames": 132,
+  "mismatches": 0,
+  "video": "8c3e8c349cb1aba88cba2d2161da567e64108fa31a291099fd6aa3603fa8d148",
+  "pictures": 338883,
+  "delta": 15066,
+  "rgb": "bed761440f827a37d4cbab400d8077ed8a7b9ec0d6fe79dabd287ee0df65223f"
+}

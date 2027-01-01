@@ -1,0 +1,185 @@
+{
+  "stanford": {
+    "student": {
+      "miou": 66.27260182456354,
+      "delta_student": 0.0,
+      "delta_student_ci95": [
+        0.0,
+        0.0
+      ],
+      "test_images": 142
+    },
+    "multi0": {
+      "miou": 58.30745041309889,
+      "delta_student": 7.965151411464646,
+      "delta_student_ci95": [
+        5.934701327999406,
+        9.88357035887502
+      ],
+      "test_images": 142
+    },
+    "wide0": {
+      "miou": 62.34672249982482,
+      "delta_student": 3.925879324738716,
+      "delta_student_ci95": [
+        2.0769805341875642,
+        5.612790271738945
+      ],
+      "test_images": 142
+    },
+    "dino31": {
+      "miou": 71.44499976457739,
+      "delta_student": -5.172397940013852,
+      "delta_student_ci95": [
+        -8.769689059566192,
+        -2.4971813158324774
+      ],
+      "test_images": 142
+    },
+    "dino21": {
+      "miou": 68.99395648863309,
+      "delta_student": -2.721354664069551,
+      "delta_student_ci95": [
+        -5.909453065771146,
+        0.059574190207930734
+      ],
+      "test_images": 142
+    },
+    "multi2": {
+      "miou": 61.536867523252695,
+      "delta_student": 4.735734301310842,
+      "delta_student_ci95": [
+        2.9898308185826417,
+        6.587182764984172
+      ],
+      "test_images": 142
+    },
+    "wide2": {
+      "miou": 65.82268394678044,
+      "delta_student": 0.44991787778309345,
+      "delta_student_ci95": [
+        -1.2477955293658916,
+        2.0634541956278736
+      ],
+      "test_images": 142
+    },
+    "dino34": {
+      "miou": 79.21503730204543,
+      "delta_student": -12.942435477481894,
+      "delta_student_ci95": [
+        -16.90400350620469,
+        -9.943473951200696
+      ],
+      "test_images": 142
+    },
+    "dino24": {
+      "miou": 75.91485526135217,
+      "delta_student": -9.642253436788636,
+      "delta_student_ci95": [
+        -13.374420516217125,
+        -6.592127476045262
+      ],
+      "test_images": 142
+    }
+  },
+  "ade": {
+    "student": {
+      "miou": 55.86496451854569,
+      "delta_student": 0.0,
+      "delta_student_ci95": [
+        0.0,
+        0.0
+      ],
+      "test_images": 870
+    },
+    "multi0": {
+      "miou": 49.45377080485331,
+      "delta_student": 6.411193713692377,
+      "delta_student_ci95": [
+        5.3605454933933006,
+        7.46932432960493
+      ],
+      "test_images": 870
+    },
+    "wide0": {
+      "miou": 53.08656484769555,
+      "delta_student": 2.778399670850142,
+      "delta_student_ci95": [
+        1.6814815687077456,
+        3.8913269410971925
+      ],
+      "test_images": 870
+    },
+    "dino31": {
+      "miou": 67.7657928171737,
+      "delta_student": -11.900828298628014,
+      "delta_student_ci95": [
+        -13.500111963667589,
+        -10.330307929565306
+      ],
+      "test_images": 870
+    },
+    "dino21": {
+      "miou": 64.43706615141491,
+      "delta_student": -8.57210163286922,
+      "delta_student_ci95": [
+        -10.060230408936913,
+        -7.055072329513316
+      ],
+      "test_images": 870
+    },
+    "multi2": {
+      "miou": 51.36157621779083,
+      "delta_student": 4.503388300754864,
+      "delta_student_ci95": [
+        3.6679556954946455,
+        5.339049869243682
+      ],
+      "test_images": 870
+    },
+    "wide2": {
+      "miou": 56.36372538008922,
+      "delta_student": -0.4987608615435306,
+      "delta_student_ci95": [
+        -1.4106855808192322,
+        0.4243443146223801
+      ],
+      "test_images": 870
+    },
+    "dino34": {
+      "miou": 73.07833074427283,
+      "delta_student": -17.213366225727142,
+      "delta_student_ci95": [
+        -18.842392893897305,
+        -15.562503104676315
+      ],
+      "test_images": 870
+    },
+    "dino24": {
+      "miou": 70.82864947433481,
+      "delta_student": -14.96368495578912,
+      "delta_student_ci95": [
+        -16.443390096900295,
+        -13.480595678654936
+      ],
+      "test_images": 870
+    }
+  },
+  "protocol": {
+    "same_image": {
+      "DINO.mp4": "student",
+      "MobileNet 0.25": "multi0",
+      "MobileNet 0.50": "wide0",
+      "DINOv2-S/14": "dino21",
+      "DINOv3-S/16": "dino31"
+    },
+    "dev_selected": {
+      "DINO.mp4": "student",
+      "MobileNet 0.25": "multi2",
+      "MobileNet 0.50": "wide2",
+      "DINOv2-S/14": "dino24",
+      "DINOv3-S/16": "dino34"
+    }
+  },
+  "pairing": "Student minus other. Resample complete images with replacement 6000 times. Seed 603219."
+}

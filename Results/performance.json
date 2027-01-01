@@ -1,0 +1,60 @@
+{
+  "ffmpeg": "ffmpeg version 8.0 Copyright (c) 2000-2025 the FFmpeg developers",
+  "os": "Darwin",
+  "cpu": "arm64",
+  "threads": 8,
+  "batches": 6,
+  "images": 36,
+  "method": "Stock FFmpeg, six RGB inputs in memory. Includes packing, temporary MP4, process launch, decode and map extraction. Excludes loading input files and saving results. One warmup per task. Six fixed photographs rotated across lanes. Output hashes checked outside timed region.",
+  "program": "c04a0a3050a986b71ecd798e8f333522ae12c2d1a16a45c23b27cbc7c25be066",
+  "features": {
+    "seconds": [
+      0.6162879170151427,
+      0.5922411669744179,
+      0.6433064169832505,
+      0.5979166660108604,
+      0.5887553330394439,
+      0.5934047090122476
+    ],
+    "median_seconds": 0.595660687511554,
+    "images_per_second": 9.912133864480609
+  },
+  "scene": {
+    "seconds": [
+      0.808727917028591,
+      0.7487732080044225,
+      0.7444737499463372,
+      0.796805249992758,
+      0.7888087920146063,
+      0.771475916961208
+    ],
+    "median_seconds": 0.7801423544879071,
+    "images_per_second": 7.726872512631446
+  },
+  "outdoor": {
+    "seconds": [
+      1.1677721670130268,
+      1.1096338329953142,
+      1.1725617499905638,
+      1.0999194160103798,
+      1.1280820000101812,
+      1.080847542034462
+    ],
+    "median_seconds": 1.1188579165027477,
+    "images_per_second": 5.32637613283724
+  },
+  "all": {
+    "seconds": [
+      1.3665449579712003,
+      1.3842506250366569,
+      1.4116272500250489,
+      1.4345412499969825,
+      1.4357093749567866,
+      1.38064004201442
+    ],
+    "median_seconds": 1.3979389375308529,
+    "images_per_second": 4.278932432506564
+  },
+  "chip": "Apple M4 Pro",
+  "logical_cpus": 12
+}

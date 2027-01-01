@@ -1,0 +1,16 @@
+{
+  "stanford": {
+    "photos": 142,
+    "values": 7124992,
+    "errors": 0,
+    "sha256": "919cf83bb7d9c102ec554346605e5b9f9b8de17df5a26de06ec24f28516e7a20",
+    "model": "e33f310aeaee972ebe257dfaa10aad11c3518a38f974e8ee85d2cb60b78a6582"
+  },
+  "ade": {
+    "photos": 870,
+    "values": 43653120,
+    "errors": 0,
+    "sha256": "70509ddfdca47cb1abd94dbb0cc82de75df6511f8dde4f01803b9e5236c690a1",
+    "model": "e33f310aeaee972ebe257dfaa10aad11c3518a38f974e8ee85d2cb60b78a6582"
+  }
+}

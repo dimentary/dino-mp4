@@ -1,0 +1,80 @@
+# DINO.mp4
+
+I built a tiny vision model out of H.264 video instructions. Stock FFmpeg runs the neural network when it decodes the file.
+
+The same frozen backbone powers segmentation, relative depth and object tracking. For the wolf, I supplied one outline on the first frame. The decoder learned 32 classifier weights, kept them in reference pictures and tracked the wolf for another 159 frames.
+
+![The first annotated frame, a tracked wolf and four sets of weights read from the decoder](docs/weights.png)
+
+## Try it locally
+
+Use Python 3.10 or newer and install FFmpeg with `ffprobe` on your path. I tested the programs on macOS with FFmpeg 8.0 and NumPy. The examples and integer weights are in this repository.
+
+~~~sh
+git clone https://github.com/dimentary/dino-mp4.git
+cd dino-mp4
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install numpy
+python examples.py wolf --out out/wolf
+~~~
+
+**Open `out/wolf/preview.png`. Avoid playing the raw computation MP4. Its intermediate pictures flash rapidly.** The launch video is an edited visualization of the decoded results.
+
+The short example uses the first 12 frames. Look in `out/wolf/maps` for the four weight vectors and 11 binary masks. The script checks both against the recorded run. To reproduce the whole wolf shot, the six photos, the outdoor labels and the hummingbird, run the following with fresh output folders.
+
+~~~sh
+python examples.py wolf --full --out out/full-wolf
+python examples.py photos --out out/photos
+python examples.py scenes --model out/photos/model --out out/scenes
+python examples.py bird --full --model out/photos/model --out out/bird
+~~~
+
+Each command produces a `preview.png`. The full wolf sequence uses 259,441 coded pictures for 160 input frames. The raw files are programs for a software decoder. Transcoding changes the computation.
+
+## How can a video decoder train anything?
+
+H.264 can read two blocks from reference pictures, multiply them by weights, add an offset and clip the result. That gives a small neuron. Motion vectors connect neurons by addressing other blocks, and reference pictures hold the intermediate values.
+
+I distilled [DINOv3](https://github.com/facebookresearch/dinov3) into a convolutional backbone offline. It has 645,920 parameter positions, 198,944 of them nonzero. I froze it and compiled the quantized network and task heads into H.264.
+
+For tracking, the program also runs [four hinge-loss updates](Compiler/tracker.py#L573) on the first-frame features and mask. I read one pixel per weight after each step. You can check what happens when you swap the foreground and background labels.
+
+~~~sh
+python check_learning.py
+~~~
+
+Of 7,150 encoded pictures in this four-frame experiment, only the picture carrying the annotation changed. FFmpeg decoded the same instructions in both runs. [All 32 final weights differed](Results/learning.json).
+
+## The accidental batch dimension
+
+A 2 × 2 region of 4:2:0 video holds four luma samples and two chroma samples. I put a different photo into each position. The red, green and blue values live in separate tiles, so all six inputs retain full color.
+
+![Six input photos and a color projection of each decoded feature grid](docs/packing.png)
+
+The tracker uses a different layout with four frames in parallel. It also reads a higher-resolution image to refine the edge of the mask.
+
+## Use your own images or clips
+
+~~~sh
+python Compiler/build.py --out Demo
+python run.py --out out/maps --png --export photo.jpg
+python run.py --out out/features --task features --frames 24 clip.mp4
+python track.py clip.mp4 mask.png --frames 12 --out out/track
+~~~
+
+Use a white foreground on a black background aligned to the first frame. The tracker takes groups of four consecutive frames. Inputs are center-cropped to 2:1. Source conversion, packing, extracting outputs and drawing the previews happen outside the decoder. The network, classifier updates and temporal depth filter run inside it.
+
+[Compiler and output formats](Compiler/README.md) · [How the H.264 instructions work](docs/codec.md)
+
+## What it can do
+
+On an Apple M4 Pro, stock FFmpeg processed **9.9 images/s** for features and **7.7 images/s** for segmentation. Those are six-image CPU batches with RGB inputs in memory. They include writing a temporary MP4, starting FFmpeg and extracting the tensors. They exclude loading source files and saving previews. [Timing record](Results/performance.json)
+
+I tested transfer by training a separate linear classifier on each frozen representation using 470 Stanford photos. On 870 outdoor images from ADE20K, the student's eight-class mIoU was 55.9%, compared with 56.4% for half-width MobileNetV1 and 73.1% for DINOv3 Small. These diagnostic classifiers ran outside the decoder.
+
+The film shows selected examples. The model can lose thin structures, confuse outdoor classes and drift after occlusion. Depth is relative. This is a small research experiment with custom evaluations.
+
+[Results, protocols and limitations](docs/results.md) · [Credits](CREDITS.md) · [DINOv3 license](DINO-LICENSE.md)
+
+Inspired by Max Bridgland’s Neuron.ttf and [This Video Thinks](https://github.com/divagr18/this-video-thinks). This is an independent project. The DINOv3-derived model is distributed under the included DINOv3 license.

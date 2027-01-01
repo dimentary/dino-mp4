@@ -1,0 +1,550 @@
+{
+  "clips": 30,
+  "total_frames": 1969,
+  "iou": 0.6668888636788632,
+  "matched": true,
+  "pixels": 197593088,
+  "seconds": 457.6214328338974,
+  "perclip": {
+    "judo": {
+      "first_frame": {
+        "choice": 0,
+        "area": 39,
+        "errors": [
+          168,
+          72,
+          123,
+          65
+        ]
+      },
+      "program": "f1fb265b477b447953374a516eb688dee6322edbd3a7faec0c4fc4a78dbb20f6",
+      "digest": "ad239f1562d0d6ab2faff287545362ae0d80874f9e290d65e182d79559521f98",
+      "pixels": 3311616,
+      "frames": 33,
+      "IoU": 0.7322263030263696,
+      "seconds": 10.010507625003811
+    },
+    "car-shadow": {
+      "first_frame": {
+        "choice": 0,
+        "area": 31,
+        "errors": [
+          43,
+          147,
+          153,
+          100
+        ]
+      },
+      "program": "09cefb80401136d651a68d0cfd2252e8770bac6184b8eca279a26cbd3e04f37a",
+      "digest": "e9aa72795f559efe637a7b59c0c0f5cbef982d54ad59ab74ea51a2a009e33083",
+      "pixels": 3913728,
+      "frames": 39,
+      "IoU": 0.872563926563686,
+      "seconds": 10.273751417000312
+    },
+    "motocross-jump": {
+      "first_frame": {
+        "choice": 0,
+        "area": 8,
+        "errors": [
+          248,
+          105,
+          162,
+          30
+        ]
+      },
+      "program": "335915f0bdc3a5880dedb1a3eb7a05c0640541fa94495f14b96e0f3655c46be3",
+      "digest": "b15e174be0e92039bc2454255753eecc64910e623132aa5f011f96d6f5ede36d",
+      "pixels": 3913728,
+      "frames": 39,
+      "IoU": 0.7561241671765113,
+      "seconds": 11.10430541698588
+    },
+    "shooting": {
+      "first_frame": {
+        "choice": 0,
+        "area": 53,
+        "errors": [
+          210,
+          149,
+          200,
+          51
+        ]
+      },
+      "program": "9448043b2885d6571f7ad18fd789618fbbcb00b2dc070b143c6dac98160d222a",
+      "digest": "286e3dbc1c222a7cd1208985da8b3bea5a0e82153220ba60bf92ded2e4845d35",
+      "pixels": 3913728,
+      "frames": 39,
+      "IoU": 0.7213682654755532,
+      "seconds": 11.781398000021
+    },
+    "scooter-black": {
+      "first_frame": {
+        "choice": 0,
+        "area": 6,
+        "errors": [
+          85,
+          54,
+          74,
+          160
+        ]
+      },
+      "program": "b15b60bfc788af2a0b8a19655fe5755164d8d02ff2c6ca36fea72e112b3da308",
+      "digest": "9ad21609092ec1f874eb0e1470561b4d0ce90b8e388e8ae0075fc8a27e4498c2",
+      "pixels": 4214784,
+      "frames": 42,
+      "IoU": 0.6288401360438667,
+      "seconds": 12.838106416980736
+    },
+    "lab-coat": {
+      "first_frame": {
+        "choice": 0,
+        "area": 19,
+        "errors": [
+          194,
+          62,
+          73,
+          94
+        ]
+      },
+      "program": "c4c24dc0ed3d7c317b0c527874a4a5bf7b4fc7fb0ce71e218ef25de8eab3219b",
+      "digest": "63d6e91aa74bc37aa759dde7ee50b7c98d9d3886442f87387bca05aac66cdd88",
+      "pixels": 4616192,
+      "frames": 46,
+      "IoU": 0.9235677258073172,
+      "seconds": 14.61052608297905
+    },
+    "libby": {
+      "first_frame": {
+        "choice": 0,
+        "area": 11,
+        "errors": [
+          234,
+          125,
+          230,
+          15
+        ]
+      },
+      "program": "2b95560018cbc41ccc0bef8f71d0adeaf117ee33d6d85d91a62a91676709b1b3",
+      "digest": "250b3b5e455cc6aad2f047a3b88bb8f7206493470e1a1fcf4ba8088e078d596f",
+      "pixels": 4816896,
+      "frames": 48,
+      "IoU": 0.4000930127204739,
+      "seconds": 11.106563250010367
+    },
+    "blackswan": {
+      "first_frame": {
+        "choice": 0,
+        "area": 31,
+        "errors": [
+          208,
+          33,
+          153,
+          74
+        ]
+      },
+      "program": "fc933974b531be042ea0dae84dc82e7b812fa45a2f2482302d203c8a8d5a859b",
+      "digest": "67df8e6621bb8d0184f612ed0179bdc1dc52fb53b4633c6b576cdd9b1e8b8c25",
+      "pixels": 4917248,
+      "frames": 49,
+      "IoU": 0.8393851297866051,
+      "seconds": 10.957483999955002
+    },
+    "drift-straight": {
+      "first_frame": {
+        "choice": 0,
+        "area": 4,
+        "errors": [
+          78,
+          131,
+          129,
+          102
+        ]
+      },
+      "program": "adc7f9c54b9b1d50c6aa9dba71cec3264984ecf71bd147372355042b937f8be3",
+      "digest": "530b75be124d65a9828119400de1bd837c114e48e79d6596be73012d85858a32",
+      "pixels": 4917248,
+      "frames": 49,
+      "IoU": 0.677274345338772,
+      "seconds": 10.76553195901215
+    },
+    "horsejump-high": {
+      "first_frame": {
+        "choice": 0,
+        "area": 19,
+        "errors": [
+          139,
+          88,
+          46,
+          196
+        ]
+      },
+      "program": "91a53c229cbcf381e72cf9413aff640f9ad7f0739326b055341cacd3b9023ae5",
+      "digest": "8a09643d4f27c10f90cb3831ca531a299798f9075f4b5a3d6236616395be328a",
+      "pixels": 4917248,
+      "frames": 49,
+      "IoU": 0.6772656091740781,
+      "seconds": 10.806869958993047
+    },
+    "kite-surf": {
+      "first_frame": {
+        "choice": 0,
+        "area": 8,
+        "errors": [
+          5,
+          207,
+          88,
+          50
+        ]
+      },
+      "program": "e6f88f7816b83051efad707c428ee0f4ae9b82c9e21594b0d3db641f4c460b8a",
+      "digest": "2025a01fb4d73f993e7a9580d400d811ee48c3564eeadaa3417256d4440b575b",
+      "pixels": 4917248,
+      "frames": 49,
+      "IoU": 0.557540539015571,
+      "seconds": 10.851800708041992
+    },
+    "loading": {
+      "first_frame": {
+        "choice": 0,
+        "area": 65,
+        "errors": [
+          110,
+          101,
+          96,
+          141
+        ]
+      },
+      "program": "2ef06ed10dd596757f38a69a7b42080949b050e088d89cace4d7316683c2eda3",
+      "digest": "40052c495ed16df921b71535da431b8ef90852e1cd7613ea1eda66ab29ca80fa",
+      "pixels": 4917248,
+      "frames": 49,
+      "IoU": 0.6462520490488393,
+      "seconds": 11.140335540985689
+    },
+    "drift-chicane": {
+      "first_frame": {
+        "choice": 0,
+        "area": 2,
+        "errors": [
+          4,
+          173,
+          13,
+          168
+        ]
+      },
+      "program": "ef316bed35be0e1b99847da445ee563cdf8ea0bb8763000e03464359fc4ace26",
+      "digest": "1c77081021a1772c22ce61ed6a9dad880d245cce67b6d5f81a9c72ce83dd4208",
+      "pixels": 5117952,
+      "frames": 51,
+      "IoU": 0.08067926665310753,
+      "seconds": 11.443287874979433
+    },
+    "dog": {
+      "first_frame": {
+        "choice": 0,
+        "area": 32,
+        "errors": [
+          241,
+          50,
+          103,
+          92
+        ]
+      },
+      "program": "3c1e7cccc4c6fa72dfd01d53e666ffe5c7c8ba50f6bb913d23bdb7dc2b4ea811",
+      "digest": "e4ace9c2e476bf1f27e1da2497b09c3f9b60d882c438cbc5988b8fa079426f04",
+      "pixels": 5920768,
+      "frames": 59,
+      "IoU": 0.8401578700109232,
+      "seconds": 12.985976791998837
+    },
+    "dogs-jump": {
+      "first_frame": {
+        "choice": 0,
+        "area": 16,
+        "errors": [
+          79,
+          55,
+          69,
+          142
+        ]
+      },
+      "program": "1018b45eb2d7484e962a43337e71f42f3f1c9d4c294486a17a0dc94c0806a8bf",
+      "digest": "117dfd8d7ac374f7d84b780c2a57b2e672997b64066b51855979e476674df60c",
+      "pixels": 6522880,
+      "frames": 65,
+      "IoU": 0.8597019261239081,
+      "seconds": 14.687507040973287
+    },
+    "bike-packing": {
+      "first_frame": {
+        "choice": 0,
+        "area": 49,
+        "errors": [
+          192,
+          123,
+          173,
+          73
+        ]
+      },
+      "program": "b6324e5287484623ac9f5c757d31689183e7147144ccdf82fd2310e1e2679b39",
+      "digest": "82d72feebf652ffbcb699d5c7f7e9f20d5d9b39d7a5f936e644767b846f041c1",
+      "pixels": 6823936,
+      "frames": 68,
+      "IoU": 0.5733275544995942,
+      "seconds": 15.486591916996986
+    },
+    "car-roundabout": {
+      "first_frame": {
+        "choice": 0,
+        "area": 42,
+        "errors": [
+          106,
+          105,
+          94,
+          122
+        ]
+      },
+      "program": "5e5607173424ae067b6df47d64577bbbdadbe46c13f834a48774f0808b284e6c",
+      "digest": "072a56159ebc59409c1b0145075c9f9228ba298ad6ef9219d72925b78c097ce8",
+      "pixels": 7426048,
+      "frames": 74,
+      "IoU": 0.8896295481105586,
+      "seconds": 16.497582166979555
+    },
+    "gold-fish": {
+      "first_frame": {
+        "choice": 0,
+        "area": 67,
+        "errors": [
+          58,
+          196,
+          196,
+          63
+        ]
+      },
+      "program": "86c535a1f37eff7073e2c27d3398bd5bcf67b6d820db09cc7735acbc56469881",
+      "digest": "fd467073cf651e11e8b89ede2a8c3b94bced82a0dc582cf95066f2df97409152",
+      "pixels": 7727104,
+      "frames": 77,
+      "IoU": 0.7059557945007586,
+      "seconds": 17.2536893330398
+    },
+    "mbike-trick": {
+      "first_frame": {
+        "choice": 0,
+        "area": 4,
+        "errors": [
+          96,
+          159,
+          139,
+          98
+        ]
+      },
+      "program": "8d53f45a4d33a02d88654376bf492e5cc8a9718ea1bbf89f89f03aaf28058cc7",
+      "digest": "4c48be0f2fc5ce1abc2fe4acc07b304a48fb02faa8fb84fd378e738bc17f585b",
+      "pixels": 7827456,
+      "frames": 78,
+      "IoU": 0.8467103998637492,
+      "seconds": 17.063737709017005
+    },
+    "pigs": {
+      "first_frame": {
+        "choice": 0,
+        "area": 101,
+        "errors": [
+          159,
+          49,
+          44,
+          162
+        ]
+      },
+      "program": "5789d98f4fe892f20425109277e5f659dd84120c659f5d498a99484a2f39394a",
+      "digest": "d53f94b24654ebaf0fb4d701167024ef363ea17622272874d11192d3739d92f3",
+      "pixels": 7827456,
+      "frames": 78,
+      "IoU": 0.8641131169595625,
+      "seconds": 17.181328624952585
+    },
+    "bmx-trees": {
+      "first_frame": {
+        "choice": 0,
+        "area": 11,
+        "errors": [
+          232,
+          99,
+          177,
+          58
+        ]
+      },
+      "program": "612c6e9faa1500c28c483d500ef99f56fad8a610c07f6421091c1e3014718166",
+      "digest": "4e3a3c088d6d4d1151363c0a54d4e1dc4bdbe4bf0a9ff0cf48125038cb410280",
+      "pixels": 7927808,
+      "frames": 79,
+      "IoU": 0.3460812572339056,
+      "seconds": 17.423048124997877
+    },
+    "paragliding-launch": {
+      "first_frame": {
+        "choice": 0,
+        "area": 17,
+        "errors": [
+          107,
+          133,
+          15,
+          208
+        ]
+      },
+      "program": "16f746c138478a5f724ea7e56ec8d15ab2ebe481b9e873674e09edf8cd424153",
+      "digest": "0ccc1b3bcca59818eb6a303065bbd4606c1db4c4cdcc3a8a97c3af404cf8c609",
+      "pixels": 7927808,
+      "frames": 79,
+      "IoU": 0.6136977100434632,
+      "seconds": 17.44523529097205
+    },
+    "india": {
+      "first_frame": {
+        "choice": 0,
+        "area": 57,
+        "errors": [
+          194,
+          93,
+          151,
+          95
+        ]
+      },
+      "program": "ec5e0aaf602df4c25ee17e0978f956accf629575523ae9f4112d1cef7e7a7122",
+      "digest": "1ffc69b776708700622ab25ecba7e5744ff2b2369279e492637556f638f47eaf",
+      "pixels": 8028160,
+      "frames": 80,
+      "IoU": 0.4379810593119492,
+      "seconds": 18.511120459006634
+    },
+    "breakdance": {
+      "first_frame": {
+        "choice": 0,
+        "area": 30,
+        "errors": [
+          187,
+          141,
+          173,
+          55
+        ]
+      },
+      "program": "7f32e2f95188f448fdce2a61098cbda9583fb0d3869a51b8ccebfe561fb54552",
+      "digest": "7f3c45637481b76001da5eedb8efe36db5153c37d0d095725ccb4dbb11ecc9aa",
+      "pixels": 8329216,
+      "frames": 83,
+      "IoU": 0.33938927762662435,
+      "seconds": 18.507569500012323
+    },
+    "camel": {
+      "first_frame": {
+        "choice": 0,
+        "area": 52,
+        "errors": [
+          139,
+          65,
+          91,
+          156
+        ]
+      },
+      "program": "f0d59f4cbd8323f864e74849ecc5cab0dfc2225be64dcc33d17976bf9af7b86b",
+      "digest": "d4b34f5a53706de7a7063d5df7b11745c3cbb545374a96d7dcf44e575de311fd",
+      "pixels": 8931328,
+      "frames": 89,
+      "IoU": 0.6296299923943022,
+      "seconds": 20.094657625013497
+    },
+    "dance-twirl": {
+      "first_frame": {
+        "choice": 0,
+        "area": 17,
+        "errors": [
+          102,
+          151,
+          94,
+          54
+        ]
+      },
+      "program": "250a15c2c63d6881b24e631edef26684af2af6a2f1994112cc162dca5e6a9ee0",
+      "digest": "c28392bfac43bec021060bd60d313fa5e2279f72a5f5dd45cecddc77512cc1fd",
+      "pixels": 8931328,
+      "frames": 89,
+      "IoU": 0.44671251344948193,
+      "seconds": 19.86857270798646
+    },
+    "goat": {
+      "first_frame": {
+        "choice": 0,
+        "area": 27,
+        "errors": [
+          212,
+          27,
+          81,
+          138
+        ]
+      },
+      "program": "e5d2840dc6972f53a2341e24bb21c02d4af57840a9371d3783e04002b66bb8c7",
+      "digest": "3f03f816e2d48ab4454523594f6d23a26fc007e587076f6bdd2b82091885a54a",
+      "pixels": 8931328,
+      "frames": 89,
+      "IoU": 0.7596668899743706,
+      "seconds": 20.10504833300365
+    },
+    "soapbox": {
+      "first_frame": {
+        "choice": 0,
+        "area": 5,
+        "errors": [
+          107,
+          142,
+          107,
+          100
+        ]
+      },
+      "program": "f2e6c4a73ab83029c905ce154bdbf0b77f4dcc09e5bba5d8c4a17b615812f8ac",
+      "digest": "06521ef478fff8fe7f2b6edc3593f58fdff726b65ed42df6ae1cab20abe9deb1",
+      "pixels": 9834496,
+      "frames": 98,
+      "IoU": 0.7257777006020273,
+      "seconds": 22.00195770803839
+    },
+    "parkour": {
+      "first_frame": {
+        "choice": 0,
+        "area": 5,
+        "errors": [
+          63,
+          57,
+          28,
+          196
+        ]
+      },
+      "program": "9876c6765ee6869e2161b2dd71ccc8fa995a73fad05b4a3c5eab42fa6e90bc55",
+      "digest": "c8fbc2e463588e8503ea9b19b90c7b4483ffc4be444664f53cbd1f6390758bd3",
+      "pixels": 9934848,
+      "frames": 99,
+      "IoU": 0.7769159776370977,
+      "seconds": 22.345429999986663
+    },
+    "cows": {
+      "first_frame": {
+        "choice": 0,
+        "area": 44,
+        "errors": [
+          167,
+          69,
+          71,
+          134
+        ]
+      },
+      "program": "e10a010200a8a6f0b42c146456cf7d889ff5110626f2ed4dc20c53f17b010795",
+      "digest": "0d52fd52777ba2595619fef8db08aeed2655f29071295f78911498209e182d70",
+      "pixels": 10336256,
+      "frames": 103,
+      "IoU": 0.8380368461928669,
+      "seconds": 22.471911249973346
+    }
+  }
+}

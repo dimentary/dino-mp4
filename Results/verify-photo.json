@@ -1,0 +1,41 @@
+{
+  "seconds": 1.3114930000156164,
+  "total": 13019,
+  "bytes": 33163756,
+  "sha256": "c04a0a3050a986b71ecd798e8f333522ae12c2d1a16a45c23b27cbc7c25be066",
+  "z": {
+    "diff": 0,
+    "pixels": 301056,
+    "sha256": "8957975bd6568dbc54a6d9aa2940d181ee2bd0931794e2740a1cfde7fc1551ab"
+  },
+  "scene": {
+    "diff": 0,
+    "pixels": 150528,
+    "sha256": "3f957956221c5c0dcf6038596f29a014914b104208e7fd12f88044152a7f7246"
+  },
+  "logits": {
+    "diff": 0,
+    "pixels": 301056,
+    "sha256": "9ad4a956ca7518f61282ecab8c47db157f90d42354cb38731980e83f71ccf270"
+  },
+  "indoor": {
+    "diff": 0,
+    "pixels": 150528,
+    "sha256": "3fa1dc848c9f300ef04f37f0fe73dac203314adb1e9e4e8a973aefb51b9ed254"
+  },
+  "outdoor": {
+    "diff": 0,
+    "pixels": 150528,
+    "sha256": "cb5fe2692dfabce4d55681a3cfc1d817476e85c08edde425ebc4030b79367906"
+  },
+  "sal": {
+    "diff": 0,
+    "pixels": 150528,
+    "sha256": "441cbc6adb44884cac6dc794c8f8d8b9fc895feb85d77c053ba9d90231ef5c32"
+  },
+  "macro": {
+    "diff": 0,
+    "pixels": 150528,
+    "sha256": "0f503f676184c7e6830a3aea881651aa487694cd25bc9b3b054a4ad57ba5a35f"
+  }
+}
