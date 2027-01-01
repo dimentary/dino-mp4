@@ -24,6 +24,52 @@ python3 extract.py Demo/Photos.mp4 --task all --out out/six
 
 Keep `Demo/Photos.mp4`, `Demo/Input.json` and `Demo/Photos.json` together. The first index tells the runner where to insert your pixels in a temporary copy. The second locates the outputs. Images are center-cropped to 2:1 and resized to 224 × 112. The same instructions work for different source sizes. The original files stay unchanged.
 
+## Optional hardware decoding (Linux VA-API)
+
+The bundled program favors compact spatial-direct/B-skip prediction. Some hardware
+decoders accept the stream but return different bytes. For a compatible photo
+program, rebuild with explicit motion and request a particular VA-API render
+device (check your device, e.g. with `ls -l /dev/dri/by-path`):
+
+~~~sh
+# NumPy is only needed for compilation.
+python3 Compiler/build.py --out out/explicit --hardware-safe
+python3 extract.py out/explicit/Photos.mp4 --task all --out out/vaapi \
+  --vaapi-device /dev/dri/renderD128
+python3 run.py --model out/explicit --out out/vaapi-photo --png \
+  --vaapi-device /dev/dri/renderD128 /path/to/photo.jpg
+~~~
+
+This changes the instructions, not the integer model or tensor layout. The
+explicit format is larger (48.69 MB vs 33.16 MB for the full bundled model).
+The CPU path and default compiled hash are unchanged. The selected hardware
+surfaces are downloaded as NV12 and converted to planar full-range YUV without
+rescaling the tensor bytes; FFmpeg errors rather than silently falling back when
+the requested device is unavailable.
+
+Verified on AMD Ryzen 9 7900X integrated Radeon (Raphael VCN), Mesa 26.0.8 and
+FFmpeg 8.0.1: all six images' 301,056 feature bytes and five 150,528-byte maps
+(1,053,696 output bytes) matched the original CPU hashes exactly. The original
+compact bitstream did not: its first differing decoded picture was frame 4.
+In one local test, decoding the complete explicit photo program took 17.7 s
+on this hardware. The earlier all-explicit variant took 6.5 s on the same host
+with two software decoder threads, so this is a compatibility option, not
+necessarily a speedup. Other hardware, drivers and
+the tracker/temporal video compiler remain unverified. Compare hashes against
+software decoding when trying a new device.
+
+If you need only features or one task, compile only the required heads. This
+reduces the number of decoded pictures, rather than just omitting output files:
+
+~~~sh
+python3 Compiler/build.py --out out/explicit-features --hardware-safe --heads
+python3 Compiler/build.py --out out/explicit-scene --hardware-safe --heads scene
+~~~
+
+On the same VA-API device, the feature-only build (2,755 pictures) took 4.55 s
+and the features + scene build (5,081 pictures) took 7.53 s for the six bundled
+images. Both matched the original output hashes exactly.
+
 ## Reproduce the examples
 
 ![The first annotated frame, a tracked wolf and four sets of weights read from the decoder](docs/weights.png)

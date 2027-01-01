@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 
+import avc
 import native
 import numpy as np
 from circuit import STRIDE, Circuit
@@ -37,7 +38,7 @@ def attach(graph, which):
     return {name: dst[v] for name, v in h.out.items()}
 
 
-def compile_model(output, heads):
+def compile_model(output, heads, hardware_safe=False):
     if len(set(heads)) != len(heads):
         raise ValueError("Select each head at most once.")
     if output.exists():
@@ -61,7 +62,12 @@ def compile_model(output, heads):
             frame=number, slots=slots, locations=[list(map(int, tile_grid(j))) for j in slots]
         )
     print("Emitting", len(g.frames), "pictures for", ", ".join(marks), flush=True)
-    raw, _ = native.program(g)
+    previous = avc.HARDWARE_SAFE
+    avc.HARDWARE_SAFE = hardware_safe
+    try:
+        raw, _ = native.program(g)
+    finally:
+        avc.HARDWARE_SAFE = previous
     commands = list(map(sample, raw))
     rgb = np.load(here / "inputs.npz", allow_pickle=False)["x"]
     index = [0] * (CW * CH // 256)
@@ -77,14 +83,18 @@ def compile_model(output, heads):
         tiles=[list(map(int, tile_grid(j))) for j in range(48)],
         indices=index,
     )
+    if hardware_safe:
+        selectors["hardware_safe"] = True
     (output / "Photos.json").write_text(json.dumps(meta, indent=2))
     (output / "Input.json").write_text(json.dumps(selectors, separators=(",", ":")))
     print(len(f), "bytes", selectors["sha256"])
-    if heads == all_heads:
+    if heads == all_heads and not hardware_safe:
         expected = json.loads((results / "verify-photo.json").read_text())["sha256"]
         if selectors["sha256"] != expected:
             raise RuntimeError("The MP4 differs from the release.")
         print("Byte-for-byte match with the full release.")
+    if hardware_safe:
+        print("Hardware-safe explicit motion: release bitstream hash intentionally changes.")
     print("Raw intermediate pictures flash. Use run.py or extract.py to inspect the outputs.")
 
 
@@ -98,5 +108,6 @@ if __name__ == "__main__":
         choices=all_heads,
         help="Default is all five heads. Use --heads alone for features only.",
     )
+    cli.add_argument("--hardware-safe", action="store_true", help="Replace spatial-direct B-skip compression with equivalent explicit motion.")
     args = cli.parse_args()
-    compile_model(args.out, args.heads)
+    compile_model(args.out, args.heads, args.hardware_safe)
