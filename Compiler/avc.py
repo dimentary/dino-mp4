@@ -192,6 +192,8 @@ def pcm(idx, Y, U=None, V=None, victim=None, positions=None, active=None, first=
 from functools import lru_cache
 
 IDENTITY = (1, 1, 0, 2)
+# Opt-in when compiling a hardware-decoder-safe photo program.
+HARDWARE_SAFE = False
 
 
 def triplet(coeff):
@@ -302,6 +304,12 @@ def spatial_run(idx, first, runs, victim=None, recent=None, trace=None):
     """
     n, r, s, c = runs[0]
     if idx < 2 or len(runs) == 1 and not any(r[1:] + s[1:]):
+        return bslice(idx, first, runs, victim)
+    if HARDWARE_SAFE:
+        if trace is not None:
+            raise ValueError("Hardware-safe mode does not support traced spatial slices")
+        # The ordinary B syntax supplies each macroblock's motion explicitly.
+        # Preserve the existing simpler zero-motion shortcut above.
         return bslice(idx, first, runs, victim)
     b = start(idx, 1, first)
     b.put(1)

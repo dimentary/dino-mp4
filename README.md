@@ -24,6 +24,84 @@ python3 extract.py Demo/Photos.mp4 --task all --out out/six
 
 Keep `Demo/Photos.mp4`, `Demo/Input.json` and `Demo/Photos.json` together. The first index tells the runner where to insert your pixels in a temporary copy. The second locates the outputs. Images are center-cropped to 2:1 and resized to 224 × 112. The same instructions work for different source sizes. The original files stay unchanged.
 
+## Optional hardware decoding (VA-API / Intel Quick Sync / NVDEC)
+
+The bundled program favors compact spatial-direct/B-skip prediction. Some hardware
+decoders accept the stream but return different bytes. For a compatible photo
+program, rebuild with explicit motion and request a particular VA-API render
+device (check your device, e.g. with `ls -l /dev/dri/by-path`):
+
+~~~sh
+# NumPy is only needed for compilation.
+python3 Compiler/build.py --out out/explicit --hardware-safe
+python3 extract.py out/explicit/Photos.mp4 --task all --out out/vaapi \
+  --vaapi-device /dev/dri/renderD128
+python3 run.py --model out/explicit --out out/vaapi-photo --png \
+  --vaapi-device /dev/dri/renderD128 /path/to/photo.jpg
+~~~
+
+This changes the instructions, not the integer model or tensor layout. The
+explicit format is larger (48.69 MB vs 33.16 MB for the full bundled model).
+The CPU path and default compiled hash are unchanged. The selected hardware
+surfaces are downloaded as NV12 and converted to planar full-range YUV without
+rescaling the tensor bytes; FFmpeg errors rather than silently falling back when
+the requested device is unavailable.
+
+Verified on AMD Ryzen 9 7900X integrated Radeon (Raphael VCN), Mesa 26.0.8 and
+FFmpeg 8.0.1: all six images' 301,056 feature bytes and five 150,528-byte maps
+(1,053,696 output bytes) matched the original CPU hashes exactly. The original
+compact bitstream did not: its first differing decoded picture was frame 4.
+In one local test, decoding the complete explicit photo program took 17.7 s
+on this hardware. The earlier all-explicit variant took 6.5 s on the same host
+with two software decoder threads, so this is a compatibility option, not
+necessarily a speedup.
+
+On Windows, use the explicit Intel Quick Sync H.264 decoder rather than generic
+D3D11VA/DXVA2 (requires an FFmpeg build with `h264_qsv` and Intel oneVPL support):
+
+~~~sh
+python extract.py out/explicit/Photos.mp4 --task all --qsv
+python run.py --model out/explicit --out out/qsv-photo --qsv photo.jpg
+~~~
+
+Verified on Intel Iris Xe (PCI 8086:46a6, Windows driver 32.0.101.7026,
+FFmpeg 9.1/oneVPL 2.15): all 1,053,696 output bytes matched CPU exactly on
+both the final full model and the earlier fully explicit variant, and a new
+synthetic input's feature array matched. The final model took 15.0 s with
+Quick Sync vs 13.1 s CPU in one run; the feature-only model took 3.08 s vs
+2.43 s. Generic D3D11VA and DXVA2 completed without decode errors but returned
+300,241 incorrect feature bytes out of 301,056, so they are not supported.
+
+On NVIDIA, select the CUDA device for NVDEC (an FFmpeg build with CUDA hardware
+acceleration is required):
+
+~~~sh
+python3 extract.py out/explicit/Photos.mp4 --task all --nvdec-device 0
+python3 run.py --model out/explicit --out out/nvdec-photo --nvdec-device 0 photo.jpg
+~~~
+
+Verified on an RTX 5090 under Ubuntu with FFmpeg 8.0.1: CUDA hardware surfaces
+were negotiated and all 1,053,696 output bytes matched CPU for the optimized
+all-head photo model. On the same inputs, feature-only took 1.07 s NVDEC vs
+1.07 s CPU, and all heads 2.98 s vs 2.77 s. Explicit `h264_cuvid` also matched
+all output bytes. Hardware mode is therefore an optional compatibility/CPU
+load tradeoff rather than a guaranteed speedup.
+
+Other hardware, drivers and the tracker/temporal video compiler remain
+unverified. Compare hashes against software decoding when trying a new device.
+
+If you need only features or one task, compile only the required heads. This
+reduces the number of decoded pictures, rather than just omitting output files:
+
+~~~sh
+python3 Compiler/build.py --out out/explicit-features --hardware-safe --heads
+python3 Compiler/build.py --out out/explicit-scene --hardware-safe --heads scene
+~~~
+
+On the same VA-API device, the feature-only build (2,755 pictures) took 4.55 s
+and the features + scene build (5,081 pictures) took 7.53 s for the six bundled
+images. Both matched the original output hashes exactly.
+
 ## Reproduce the examples
 
 ![The first annotated frame, a tracked wolf and four sets of weights read from the decoder](docs/weights.png)
