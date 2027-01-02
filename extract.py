@@ -156,8 +156,15 @@ def extract(path, keys=None, *, threads=8, known_input=False, model=None, vaapi_
         raise ValueError("Choose only one hardware decoder.")
     if vaapi_device or qsv or nvdec_device is not None:
         index = Path(model) / "Input.json"
-        if tracks or not index.exists() or not json.loads(index.read_text()).get("hardware_safe"):
+        info = json.loads(index.read_text()) if index.is_file() else {}
+        if tracks or not info.get("hardware_safe") or not info.get("program_sha256"):
             raise ValueError("Hardware decoding needs a photo program compiled with --hardware-safe; stock streams can silently produce wrong tensors.")
+        # The compiler puts the input after the program. run.py puts it first.
+        with memoryview(path.read_bytes()) as movie:
+            picture, program = struct.unpack_from(">II", movie, info["address"])
+            end = picture if picture > program else len(movie)
+            if hashlib.sha256(movie[program:end]).hexdigest() != info["program_sha256"]:
+                raise ValueError("The MP4 does not match this hardware-safe model.")
     if tracks:
         yield from tracking(path, n, keys, threads)
         return

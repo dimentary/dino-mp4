@@ -85,6 +85,7 @@ def compile_model(output, heads, hardware_safe=False):
     )
     if hardware_safe:
         selectors["hardware_safe"] = True
+        selectors["program_sha256"] = hashlib.sha256(b"".join(commands)).hexdigest()
     (output / "Photos.json").write_text(json.dumps(meta, indent=2))
     (output / "Input.json").write_text(json.dumps(selectors, separators=(",", ":")))
     print(len(f), "bytes", selectors["sha256"])
